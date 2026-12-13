@@ -21,17 +21,22 @@
     --glass-dark: rgba(0, 0, 0, 0.2);
 }
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 html {
+    max-width: 100%;
+    overflow-x: hidden;
     scroll-behavior: smooth;
 }
 
 body {
+    max-width: 100%;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 50%, #f8f9fa 100%);
     color: var(--text-light);
@@ -2140,6 +2145,7 @@ body {
 }
 
 .about-container {
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: clamp(34px, 6vw, 82px);
 }
@@ -2491,9 +2497,15 @@ body {
     }
 
     .home-content {
+        width: 100%;
+        padding: 0 20px;
         grid-template-columns: minmax(0, 1fr);
         text-align: center;
         gap: clamp(24px, 6vw, 40px);
+    }
+
+    .home-content * {
+        max-width: 100%;
     }
 
     .home-text {
@@ -2506,7 +2518,7 @@ body {
 
     .hero-name {
         max-width: 100%;
-        font-size: clamp(1.85rem, 7.6vw, 3.2rem);
+        font-size: clamp(2rem, 9vw, 4rem);
         white-space: normal;
         overflow-wrap: anywhere;
     }
@@ -2559,10 +2571,6 @@ body {
 @media (max-width: 480px) {
     .section {
         padding: 90px 18px 60px;
-    }
-
-    .hero-name {
-        font-size: clamp(1.75rem, 8vw, 2.45rem);
     }
 
     .portfolio-grid {
