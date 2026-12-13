@@ -2473,13 +2473,25 @@ body {
     }
 
     .hero-name {
-        font-size: clamp(2.2rem, 10vw, 4.6rem);
+        max-width: 100%;
+        font-size: clamp(2rem, 8vw, 3.2rem);
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     .description,
     .passion {
         margin-left: auto;
         margin-right: auto;
+    }
+
+    .home-text,
+    .home-visual,
+    .about-content,
+    .about-text,
+    .portfolio-content,
+    .contact-content {
+        min-width: 0;
     }
 
     .cta-buttons {
@@ -2518,12 +2530,22 @@ body {
     }
 
     .hero-name {
-        font-size: clamp(2.6rem, 13vw, 3.6rem);
+        font-size: clamp(1.95rem, 9.5vw, 2.45rem);
     }
 
     .cta-buttons {
-        flex-direction: row;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .contact-link {
+        overflow-wrap: anywhere;
     }
 
     .card-image,
