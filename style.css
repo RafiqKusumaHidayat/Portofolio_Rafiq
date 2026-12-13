@@ -1890,6 +1890,10 @@ body {
     border-radius: 7px;
 }
 
+.mobile-language {
+    display: none;
+}
+
 .hamburger-menu {
     display: none;
 }
@@ -2456,6 +2460,25 @@ body {
     .mobile-menu {
         top: 61px;
         right: 16px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .mobile-nav-link {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-language {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        color: #f5f6f7;
+        font-size: 0.78rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .section {
@@ -2468,13 +2491,22 @@ body {
     }
 
     .home-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         text-align: center;
+        gap: clamp(24px, 6vw, 40px);
+    }
+
+    .home-text {
+        order: 1;
+    }
+
+    .home-visual {
+        order: 2;
     }
 
     .hero-name {
         max-width: 100%;
-        font-size: clamp(2rem, 8vw, 3.2rem);
+        font-size: clamp(1.85rem, 7.6vw, 3.2rem);
         white-space: normal;
         overflow-wrap: anywhere;
     }
@@ -2519,7 +2551,7 @@ body {
     }
 
     .portfolio-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
@@ -2530,7 +2562,11 @@ body {
     }
 
     .hero-name {
-        font-size: clamp(1.95rem, 9.5vw, 2.45rem);
+        font-size: clamp(1.75rem, 8vw, 2.45rem);
+    }
+
+    .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .cta-buttons {
@@ -2556,6 +2592,13 @@ body {
 
     .contact-container {
         grid-template-columns: 1fr;
+    }
+
+    .btn,
+    .tab-btn,
+    .carousel-prev,
+    .carousel-next {
+        min-height: 44px;
     }
 }
 
